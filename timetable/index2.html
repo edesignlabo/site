@@ -6,6 +6,31 @@
 <meta http-equiv="Content-Script-Type" content="text/javascript">
 <link href="style.css" type="text/css" rel="stylesheet">
 <script src="parts.js" type="text/javascript"></script>
+<style>
+  /* デフォルトの三角マークを消す */
+  .custom-details summary {
+    margin-top: 6px;
+    list-style: none;
+    cursor: pointer;
+    font-weight: normal;
+  }
+  /* Safari向けの三角マーク非表示 */
+  .custom-details summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* 閉じているときのアイコン */
+  .custom-details summary::before {
+    content: "＋";
+    display: inline-block;
+    margin-right: 8px;
+  }
+
+  /* 開いているときのアイコン */
+  .custom-details[open] summary::before {
+    content: "－";
+  }
+</style>
 <script language="javascript">initResponsive();</script>
 <title>時刻表</title>
 <link rel="apple-touch-icon" href="icon.png" />
@@ -107,22 +132,116 @@
 </td></tr></table>
 <!--/テーブル枠-->
 
+
+<details class="custom-details">
+  <summary><font color="crimson">休日のバス</font></summary>
+  <div>
+<!--────┐
+│行き・バス│【休日】
+└────--->
+<!--b>バス　十二所・<font color="crimson">ハイランド入口</font></b> ≫ 鎌倉駅 <small><font color="crimson">(休日)</font></small><br-->
+
+<!--/テーブル枠-->
+<table border="0" cellspacing="1" cellpadding="0" width="356"><tr><td bgcolor="gray">
+<table border="0" cellspacing="1" cellpadding="4" width="100%" style="line-height:170%;">
+
+<tr bgcolor="#FFF0F0"><td bgcolor="#D8D8D8" align="right"><b>6</b></td><td width="99%"><!--【6時】-->
+&nbsp;13
+&nbsp;28
+&nbsp;<font color="crimson">37</font>
+&nbsp;48
+</td></tr>
+
+<tr bgcolor="#FFF0F0"><td bgcolor="#E0E0E0" align="right"><b>7</b></td><td><!--【7時】-->
+&nbsp;<font color="crimson">07</font>
+&nbsp;18
+&nbsp;<u>29</u>
+&nbsp;<font color="crimson">37</font>
+&nbsp;48
+</td></tr>
+
+<tr bgcolor="#FFF0F0"><td bgcolor="#E8E8E8" align="right"><b>8</b></td><td><!--【8時】-->
+&nbsp;<u>04</u>
+&nbsp;<font color="crimson">07</font>
+&nbsp;18
+&nbsp;<u>34</u>
+&nbsp;<font color="crimson">37</font>
+&nbsp;48
+</td></tr>
+
+<tr bgcolor="#FFF0F0"><td bgcolor="#F0F0F0" align="right"><b>9</b></td><td><!--【9時】-->
+&nbsp;<u>04</u>
+&nbsp;<font color="crimson">07</font>
+&nbsp;23
+&nbsp;<font color="crimson">37</font>
+&nbsp;<u>43</u>
+&nbsp;53
+</td></tr>
+
+<tr bgcolor="#FFF0F0"><td bgcolor="#F8F8F8" align="right"><b>10</b></td><td><!--【10時】-->
+&nbsp;<font color="crimson">06</font>
+&nbsp;<u>13</u>
+&nbsp;16
+&nbsp;25
+&nbsp;<font color="crimson">36</font>
+&nbsp;44
+&nbsp;<u>46</u>
+&nbsp;59
+</td></tr>
+
+<tr bgcolor="#FFF0F0"><td bgcolor="#FFFFFF" align="right"><b>11<br>-15</b></td><td><!--【11-15時】-->
+&nbsp;<font color="crimson">06</font>
+&nbsp;14
+&nbsp;<u>21</u>
+&nbsp;29
+&nbsp;<font color="crimson">36</font>
+&nbsp;44
+&nbsp;<u>51</u>
+&nbsp;59
+</td></tr>
+
+<tr bgcolor="#FFF0F0"><td bgcolor="#F8F8F8" align="right"><b>16</b></td><td><!--【16時】-->
+&nbsp;<font color="crimson">06</font>
+&nbsp;14
+&nbsp;<u>21</u>
+&nbsp;29
+&nbsp;<font color="crimson">41</font>
+&nbsp;<u>51</u>
+&nbsp;59
+</td></tr>
+
+<tr bgcolor="#FFF0F0"><td bgcolor="#F0F0F0" align="right"><b>17</b></td><td><!--【17時】-->
+&nbsp;<font color="crimson">11</font>
+&nbsp;18
+&nbsp;<u>21</u>
+&nbsp;<font color="crimson">41</font>
+&nbsp;48
+&nbsp;<u>51</u>
+</td></tr>
+
+</table>
+</td></tr></table>
+<!--/テーブル枠-->
+
+</details>
+
+
 <!--リンク-->
 <div style="line-height:166%">
 
-<img src="icon_bus.jpg" style="margin:14px 0 -2px 0">&nbsp;<a href="https://transfer-cloud.navitime.biz/keikyubus/approachings?departure-busstop=00020557&arrival-busstop=00020507"><b>十二所</b> ⇒ 鎌倉駅（東口）</a><br>
+<img src="icon_bus.jpg" style="margin:14px 0 -2px 0">&nbsp;<a href="https://transfer-cloud.navitime.biz/keikyubus/approachings?departure-busstop=00020557&arrival-busstop=00020507" target="_blank"><b>十二所</b> ⇒ 鎌倉駅（東口）</a><br>
 
-<img src="icon_bus.jpg" style="margin:8px 0 -2px 0">&nbsp;<a href="https://transfer-cloud.navitime.biz/keikyubus/approachings?departure-busstop=00020558&arrival-busstop=00020559"><small>十二所神社 ⇒ 鎌倉霊園正門前太刀洗 (折り返し確認)</small></a><br>
+<img src="icon_bus.jpg" style="margin:8px 0 -2px 0">&nbsp;<a href="https://transfer-cloud.navitime.biz/keikyubus/approachings?departure-busstop=00020558&arrival-busstop=00020559" target="_blank"><small>十二所神社 ⇒ 鎌倉霊園正門前太刀洗 (折り返し確認)</small></a><br>
 
-<img src="icon_bus.jpg" style="margin:18px 0 -2px 0">&nbsp;<a href="https://transfer-cloud.navitime.biz/keikyubus/approachings?departure-busstop=00020563&arrival-busstop=00020507"><b>ハイランド入口</b> ⇒ 鎌倉駅（東口）</a><br>
+<img src="icon_bus.jpg" style="margin:18px 0 -2px 0">&nbsp;<a href="https://transfer-cloud.navitime.biz/keikyubus/approachings?departure-busstop=00020563&arrival-busstop=00020507" target="_blank"><b>ハイランド入口</b> ⇒ 鎌倉駅（東口）</a><br>
 
-<img src="icon_bus.jpg" style="margin:18px 0 -2px 0">&nbsp;<a href="https://transfer-cloud.navitime.biz/keikyubus/approachings?departure-busstop=00020556&arrival-busstop=00020507"><b>泉水橋</b> ⇒ 鎌倉駅（東口）</a><br>
+<img src="icon_bus.jpg" style="margin:18px 0 -2px 0">&nbsp;<a href="https://transfer-cloud.navitime.biz/keikyubus/approachings?departure-busstop=00020556&arrival-busstop=00020507" target="_blank"><b>泉水橋</b> ⇒ 鎌倉駅（東口）</a><br>
 
-<img src="icon_bus.jpg" style="margin:18px 0 -2px 0">&nbsp;<a href="https://transfer-cloud.navitime.biz/keikyubus">京急バス 時刻表</a><!--br-->
+<img src="icon_bus.jpg" style="margin:18px 0 -2px 0">&nbsp;<a href="https://transfer-cloud.navitime.biz/keikyubus" target="_blank">京急バス 時刻表</a><!--br-->
 
- / <!--img src="icon_bus.jpg" style="margin:18px 0 -2px 0">&nbsp;--><a href="https://transfer-cloud.navitime.biz/keikyubus/bus-operation-statuses"><!--京急バス -->運行状況</a><!--br--> 
+ / <!--img src="icon_bus.jpg" style="margin:18px 0 -2px 0">&nbsp;--><a href="https://transfer-cloud.navitime.biz/keikyubus/bus-operation-statuses" target="_blank"><!--京急バス -->運行状況</a><!--br--> 
                                                                           
- / <!--img src="icon_bus.jpg" style="margin:18px 0 -2px 0">&nbsp;--><a href="https://www.keikyu-bus.co.jp/topics/"><!--京急バス -->お知らせ</a><br>
+ / <!--img src="icon_bus.jpg" style="margin:18px 0 -2px 0">&nbsp;--><a href="https://www.keikyu-bus.co.jp/topics/" target="_blank"><!--京急バス -->お知らせ</a><br>
 
 <img src="icon_map.png" style="margin:18px 0 -2px 0">&nbsp;<a href="https://maps.app.goo.gl/59Vz3mycCkA3kTgw8" target="_blank">Googleマップで渋滞を確認</a><br>
 
@@ -263,7 +382,7 @@
 <!--────┐
 │帰り・鉄道│
 └────--->
-<b>最寄り駅</b> ≫ 鎌倉駅<br>
+<b>最寄り駅</b> ≫ 鎌倉駅 <small style="background-color:lemonchiffon;">&nbsp;長押しして新規タブで開く&nbsp;</small><br>
 
 <!--リンク-->
 <div style="line-height:166%">
@@ -287,7 +406,7 @@
 <!--────┐
 │帰り・バス│
 └────--->
-<b>バス　鎌倉駅</b> ≫ 十二所・<font color="crimson">ハイランド入口</font><br>
+<b>バス　鎌倉駅</b> ≫ 十二所・<font color="crimson">ハイランド入口</font><small> (平/<font color="crimson">休</font>)</small><br>
 
 <!--/テーブル枠-->
 <table border="0" cellspacing="1" cellpadding="0" width="356"><tr><td bgcolor="gray">
@@ -352,7 +471,7 @@
 &nbsp;00
 &nbsp;<font color="crimson">15</font>
 &nbsp;&nbsp;&nbsp;&nbsp;30&nbsp;&nbsp;&nbsp;
-&nbsp;<font color="crimson">45</font><small>&nbsp;⇒ 休日は</small><font color="crimson"> 50</font><small> (終バス)</small>
+&nbsp;<font color="crimson">45</font><small>&nbsp;⇒ <font color="crimson">休日は</small> 50<small> (終バス)</small></font>
 <!--&nbsp;<span style="background-color:#E6E6E6">35</span>-->
 </td></tr>
 
@@ -521,9 +640,9 @@
 <tr bgcolor="white"><td bgcolor="#F0F0F0" valign="top">
 バス<br>
 </td><td bgcolor="white" valign="top">
-22:35<br>
+<b>22:35</b><br>
 </td><td bgcolor="white" valign="top">
-21:50<br>
+<b>21:50</b><br>
 </td><td bgcolor="white" valign="top">
 -
 </td></tr>
@@ -540,9 +659,11 @@
 </div>
 <!--small>※ 山手23:50 関内23:54 横浜00:00 ≫上野<br></small-->
 
+
 <br>
-<!--center><font color="#909090">………………………………</font></center>
-<br-->
+<center><font color="#909090">………………………………</font></center><br>
+<br>
+
 
 </td></tr></table></center>
 
