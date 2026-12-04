@@ -7,7 +7,36 @@
 <link href="style.css" type="text/css" rel="stylesheet">
 <script src="parts.js" type="text/javascript"></script>
 <style>
+
+  /* --八景からのバスの下線-- */
   u { background: linear-gradient(transparent 80%, #f0f0f0 80%); }
+
+  /* --トグル切替-- */
+  /* トグルリンク */
+  .toggle-link {
+    display: inline-block;
+    color: #007bff;
+    text-decoration: underline;
+    cursor: pointer;
+    /*margin-bottom: 10px;*/
+  }
+  .toggle-link:hover {
+    color: #0056b3;
+  }
+  /* トグルdiv */
+  .switch-box {
+    display: none; /* 初期状態では非表示 */
+    padding: 0px;
+    border: 0px;
+    border-radius: 0px;
+  }
+  /* activeクラスがついたdivだけ表示 */
+  .switch-box.active {
+    display: block;
+  }
+  /* --/トグル切替-- */
+
+  /* --トグル開閉-- */
   /* デフォルトの三角マークを消す */
   .custom-details summary {
     margin-top: 6px;
@@ -19,19 +48,36 @@
   .custom-details summary::-webkit-details-marker {
     display: none;
   }
-
   /* 閉じているときのアイコン */
   .custom-details summary::before {
     content: "＋";
     display: inline-block;
     margin-right: 8px;
   }
-
   /* 開いているときのアイコン */
   .custom-details[open] summary::before {
     content: "－";
   }
+  /* --/トグル開閉-- */
+
 </style>
+<script>
+  function toggleDiv() {
+    const box1 = document.getElementById('box1');
+    const box2 = document.getElementById('box2');
+    const link = document.getElementById('toggleLink');
+
+    if (box1.classList.contains('active')) {
+      box1.classList.remove('active');
+      box2.classList.add('active');
+      link.textContent = '(休日)';
+    } else {
+      box2.classList.remove('active');
+      box1.classList.add('active');
+      link.textContent = '(平日)';
+    }
+  }
+</script>
 <script language="javascript">initResponsive();</script>
 <title>時刻表</title>
 <link rel="apple-touch-icon" href="icon.png" />
@@ -57,13 +103,13 @@
 <!--────┐─────────────────────────────
 │行き・バス│
 └────--->
-<b>バス　十二所・<font color="crimson">ハイランド入口</font></b> ≫ 鎌倉駅 <small>(平日)</small><br>
+<b>バス　十二所・<font color="crimson">ハイランド入口</font></b> ≫ 鎌倉駅 <small><a id="toggleLink" class="toggle-link" onclick="toggleDiv()">(平日)</a></small><br>
 
-<!--/テーブル枠-->
+<!--テーブル枠--><div id="box1" class="switch-box active">
 <table border="0" cellspacing="1" cellpadding="0" width="356"><tr><td bgcolor="gray">
 <table border="0" cellspacing="1" cellpadding="4" width="100%" style="line-height:170%;">
 
-<tr bgcolor="white"><td bgcolor="#E0E0E0" align="right"><b>6</b></td><td width="99%"><!--【6時】-->
+<tr bgcolor="white"><td bgcolor="#D8D8D8" align="right"><b>6</b></td><td width="99%"><!--【6時】-->
 &nbsp;13
 &nbsp;28
 &nbsp;<font color="crimson">37</font>
@@ -71,7 +117,7 @@
 &nbsp;<u>59</u>
 </td></tr>
 
-<tr bgcolor="white"><td bgcolor="#E8E8E8" align="right"><b>7</b></td><td><!--【7時】-->
+<tr bgcolor="white"><td bgcolor="#E0E0E0" align="right"><b>7</b></td><td><!--【7時】-->
 &nbsp;<font color="crimson">07</font>
 &nbsp;18
 &nbsp;28
@@ -80,7 +126,7 @@
 &nbsp;53
 </td></tr>
 
-<tr bgcolor="white"><td bgcolor="#F0F0F0" align="right"><b>8</b></td><td><!--【8時】-->
+<tr bgcolor="white"><td bgcolor="#E8E8E8" align="right"><b>8</b></td><td><!--【8時】-->
 &nbsp;03
 &nbsp;<font color="crimson">11</font>
 &nbsp;<u>21</u>
@@ -90,7 +136,7 @@
 &nbsp;59
 </td></tr>
 
-<tr bgcolor="white"><td bgcolor="#F8F8F8" align="right"><b>9</b></td><td><!--【9時】-->
+<tr bgcolor="white"><td bgcolor="#F0F0F0" align="right"><b>9</b></td><td><!--【9時】-->
 &nbsp;<font color="crimson">11</font>
 &nbsp;<u>21</u>
 &nbsp;29
@@ -99,7 +145,18 @@
 &nbsp;59
 </td></tr>
 
-<tr bgcolor="white"><td bgcolor="#FFFFFF" align="right"><b>10<br>-15</b></td><td><!--【10-15時】-->
+<tr bgcolor="white"><td bgcolor="#F8F8F8" align="right"><b>10</b></td><td><!--【10時】-->
+&nbsp;<font color="crimson">06</font>
+&nbsp;14
+&nbsp;<u>21</u>
+&nbsp;29
+&nbsp;<font color="crimson">36</font>
+&nbsp;44
+&nbsp;<u>51</u>
+&nbsp;59
+</td></tr>
+
+<tr bgcolor="white"><td bgcolor="#FFFFFF" align="right"><b>11<br>-15</b></td><td><!--【11-15時】-->
 &nbsp;<font color="crimson">06</font>
 &nbsp;14
 &nbsp;<u>21</u>
@@ -177,18 +234,9 @@
 
 </table>
 </td></tr></table>
-<!--/テーブル枠-->
+<!--/テーブル枠--></div>
 
-
-<details class="custom-details">
-  <summary><font color="crimson">休日のバス</font></summary>
-  <div>
-<!--────┐─────────────────────────────
-│行き・バス│【休日】
-└────--->
-<!--b>バス　十二所・<font color="crimson">ハイランド入口</font></b> ≫ 鎌倉駅 <small><font color="crimson">(休日)</font></small><br-->
-
-<!--/テーブル枠-->
+<!--テーブル枠--><div id="box2" class="switch-box">
 <table border="0" cellspacing="1" cellpadding="0" width="356"><tr><td bgcolor="gray">
 <table border="0" cellspacing="1" cellpadding="4" width="100%" style="line-height:170%;">
 
@@ -281,9 +329,7 @@
 
 </table>
 </td></tr></table>
-<!--/テーブル枠-->
-
-</details>
+<!--/テーブル枠--></div>
 
 
 <!--リンク-->
@@ -318,7 +364,7 @@
 └────--->
 <b>ＪＲ　鎌倉駅</b> ≫ 東京方面・<font color="crimson">新宿方面</font> <small>(平日)</small><br>
 
-<!--/テーブル枠-->
+<!--テーブル枠-->
 <table border="0" cellspacing="1" cellpadding="0" width="356"><tr><td bgcolor="gray">
 <table border="0" cellspacing="1" cellpadding="4" width="100%" style="line-height:170%;">
 
@@ -481,7 +527,7 @@
 └────--->
 <b>バス　鎌倉駅</b> ≫ 十二所・<font color="crimson">ハイランド入口</font><small> (平/<font color="crimson">休</font>)</small><br>
 
-<!--/テーブル枠-->
+<!--テーブル枠-->
 <table border="0" cellspacing="1" cellpadding="0" width="356"><tr><td bgcolor="gray">
 <table border="0" cellspacing="1" cellpadding="4" width="100%" style="line-height:170%;">
 
@@ -589,7 +635,7 @@
 └──────--->
 <b>終バス電・終電</b><small> (参考)</small><br>
 
-<!--/テーブル枠-->
+<!--テーブル枠-->
 <table border="0" cellspacing="1" cellpadding="0" width="356"><tr><td bgcolor="gray">
 <table border="0" cellspacing="1" cellpadding="4" width="100%" style="line-height:170%;">
 
@@ -758,6 +804,7 @@
 
 
 </td></tr></table></center>
+
 
 </BODY>
 </HTML>
